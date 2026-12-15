@@ -18,7 +18,13 @@
 <script>
 window.instinctFile = {
     initialRoute: '/',
-    route: function (path) { try { history.replaceState(null, '', path); } catch (e) {} },
+    route: function (path) {
+        try {
+            var base = location.pathname.replace(/\/index\.html$/, '').replace(/\/+$/, '');
+            var next = (path === '/' || path === '') ? base + '/' : base + path;
+            history.replaceState(null, '', next);
+        } catch (e) {}
+    },
     asset: function (path) { return path; }
 };
 </script>
